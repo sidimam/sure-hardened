@@ -1,0 +1,9 @@
+# Gemme da aggiornare nel Gemfile.lock della versione stabile di Sure (bundle lock --update ... --conservative).
+# Sono le stesse versioni già corrette nel ramo principale di Sure; togliere una riga quando la versione stabile
+# di Sure le contiene già. Trivy in GitHub Actions blocca la pubblicazione se compare una gemma vulnerabile nuova.
+image_processing
+ruby-vips
+oauth2
+webauthn
+rack
+websocket-driver
