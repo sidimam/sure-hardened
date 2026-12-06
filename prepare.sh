@@ -10,6 +10,8 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 DEST="${1:-$HERE/src}"
+# percorso assoluto: con un nome relativo `docker run -v src:/src` creerebbe un volume chiamato «src»
+case "$DEST" in /*) ;; *) DEST="$PWD/$DEST" ;; esac
 REF="$(tr -d '[:space:]' < "$HERE/VERSION")"
 case "$REF" in *-alpha*|*-beta*|*-rc*) echo "VERSION=$REF non è una versione stabile" >&2; exit 1;; esac
 RUBY_VERSION="$(sed -n 's/^ARG RUBY_VERSION=//p' "$HERE/Dockerfile")"

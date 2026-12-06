@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-06
+- **prepare.sh: percorso assoluto.** In GitHub Actions `./prepare.sh src` passava a `docker run -v` un nome relativo,
+  che Docker tratta come volume con nome: «Could not locate Gemfile» (run 47659821496). Ora la cartella diventa assoluta.
 - **Prima versione** (Simone: «installa Sure con la massima attenzione ai livelli di sicurezza Trivy»). Tre immagini
   per Sure su Unraid, costruite e scansionate da GitHub Actions: `sure-hardened` (Sure v2026.11.30 stabile con
   `apt-get upgrade`, senza gemme di test e con image_processing 2.2.2, ruby-vips 2.3.0, oauth2 2.1.0, webauthn 3.5.2,
