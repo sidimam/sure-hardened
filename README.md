@@ -18,7 +18,7 @@ Each image is also tagged `<version>-<yyyymmdd>` (for rollback) and `latest`.
 
 ## How it builds
 
-GitHub Actions (`.github/workflows/build.yml`) builds every image on push and **every Monday from scratch**,
+GitHub Actions (`.github/workflows/build.yml`) builds every image on push and **every Saturday from scratch** (Unraid auto-updates containers on Sunday at 00:00),
 scans it with Trivy (pinned version) and pushes it only if no HIGH/CRITICAL vulnerability with an available fix
 is left. HIGH/CRITICAL findings without an upstream fix (mostly Debian libraries pulled in by libvips) are shown in
 the job log and picked up by the next weekly rebuild once Debian ships the fix.

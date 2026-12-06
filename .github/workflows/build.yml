@@ -1,13 +1,14 @@
 name: build
 
 # Costruisce le tre immagini, le scansiona con Trivy e le pubblica su GHCR solo se non hanno
-# vulnerabilità HIGH/CRITICAL con una correzione disponibile. Ogni lunedì ricostruisce da zero
+# vulnerabilità HIGH/CRITICAL con una correzione disponibile. Ogni sabato ricostruisce da zero
 # per prendere i nuovi aggiornamenti di sicurezza di Debian/Alpine anche senza modifiche al repo.
+# Sabato: l'aggiornamento automatico dei container di Unraid (CA Auto Update) gira la domenica alle 00:00.
 on:
   push:
     branches: [main]
   schedule:
-    - cron: "30 3 * * 1"
+    - cron: "30 3 * * 6"
   workflow_dispatch:
 
 permissions:
